@@ -1,17 +1,16 @@
 # AWS IAM Privilege Escalation Path Detector
 
-A security tool that ingests AWS IAM policies, builds a directed graph of all users, roles, groups, and permissions using NetworkX, then uses BFS to find all paths from any user to admin-equivalent access — identifying privilege escalation risks.
+A security tool that ingests AWS IAM policies, builds a directed graph of all users, roles, groups, and permissions using NetworkX, then uses BFS to find all paths from any user to admin-equivalent access identifying privilege escalation risks.
 
-Built as part of a Google PRISM team application portfolio (Project 2 of 3).
 
 ---
 
 ## What it does
 
 1. **Ingests** AWS IAM policies via boto3 (live) or a local dict (testing)
-2. **Builds** a directed graph — users, groups, roles, and a synthetic `admin_target` node
-3. **Detects** escalation paths using BFS — both direct (1-hop) and multi-hop via role assumption
-4. **Scores** each user by risk — shorter paths and single-permission primitives score higher
+2. **Builds** a directed graph : users, groups, roles, and a synthetic `admin_target` node
+3. **Detects** escalation paths using BFS : both direct (1-hop) and multi-hop via role assumption
+4. **Scores** each user by risk : shorter paths and single-permission primitives score higher
 5. **Reports** ranked findings with remediation suggestions for each escalation primitive
 6. **Visualizes** the graph with color-coded nodes using matplotlib
 
@@ -128,7 +127,3 @@ This tool is read-only — it only calls `List*` and `Get*` IAM APIs. It does no
 
 ---
 
-## Related projects
-
-- **Project 1:** [RBAC Policy Engine with ABAC conditions](https://github.com/Vikiashvi177/rbac_engine)
-- **Project 3:** Zero Trust Access Proxy (JWT, OPA, mTLS) — in progress
